@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.2 — 2026-12-04
+
+- “What we stand for” gets its own sky-blue band so it stands apart from the top section. Change it under Better Ballots → Homepage → What we stand for → Background color (Sky blue, Light or Red). High contrast mode shows it in black and white.
+
 ## 2.0.1 — 2026-12-04
 
 - Homepage default order: “What we stand for” now comes right after the top section, before “What we’re working on now”. Sites that already saved a custom order keep it; drag the boxes in Better Ballots → Homepage to change it.

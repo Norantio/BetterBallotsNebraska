@@ -479,6 +479,17 @@ a.bbn-reform:hover .bbn-reform__title { text-decoration: underline; text-decorat
 	text-transform: uppercase;
 }
 
+/* "What we stand for" background choices. Variables are re-pointed inside the band. */
+.bbn-reforms--sky { background: var(--bbn-sky); --bbn-text: #0d1b45; --bbn-muted: #0d1b45; --bbn-line: rgba(13, 27, 69, 0.3); --bbn-red-text: #0d1b45; color: var(--bbn-text); }
+.bbn-reforms--red { background: var(--bbn-red); --bbn-text: #ffffff; --bbn-muted: #ffffff; --bbn-line: rgba(255, 255, 255, 0.45); --bbn-red-text: #ffffff; color: var(--bbn-text); }
+.bbn-reforms--sky .bbn-law,
+.bbn-reforms--red .bbn-law { --bbn-text: #0d1b45; --bbn-red-text: #c4122b; --bbn-card: #ffffff; background: #ffffff; color: #0d1b45; }
+body.bbn-layout .bbn-reforms--sky a.bbn-reform:hover,
+body.bbn-layout .bbn-reforms--red a.bbn-reform:hover { color: inherit; }
+html[data-bbn-theme="contrast"] .bbn-reforms--sky,
+html[data-bbn-theme="contrast"] .bbn-reforms--red { background: #ffffff; --bbn-text: #000000; --bbn-muted: #000000; --bbn-line: #000000; --bbn-red-text: #b5001f; color: #000000; }
+html[data-bbn-theme="contrast"] .bbn-reforms .bbn-law { --bbn-text: #000000; color: #000000; }
+
 /* Join band */
 .bbn-join { position: relative; z-index: 1; padding: 104px 0; background: var(--bbn-red); color: var(--bbn-on-red); }
 body.bbn-layout .bbn-join__title { margin: 0; font-family: var(--bbn-display); font-weight: 900; font-stretch: 125%; text-transform: uppercase; font-size: clamp(52px, 9vw, 148px); line-height: 0.85; color: inherit; }

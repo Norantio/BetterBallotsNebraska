@@ -505,7 +505,8 @@ class BBN_Layout {
 		if ( ! $active && ! $won ) {
 			return '';
 		}
-		$out = '<section id="reforms" class="bbn-reforms"><div class="bbn-wrap">';
+		$style = isset( $d['style'] ) && in_array( $d['style'], array( 'sky', 'light', 'red' ), true ) ? $d['style'] : 'sky';
+		$out   = '<section id="reforms" class="bbn-reforms bbn-reforms--' . $style . '"><div class="bbn-wrap">';
 		if ( $d['eyebrow'] ) {
 			$out .= '<p class="bbn-eyebrow bbn-eyebrow--red bbn-in">' . esc_html( $d['eyebrow'] ) . '</p>';
 		}

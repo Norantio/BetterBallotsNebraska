@@ -3,7 +3,7 @@
  * Plugin Name:       Better Ballots Nebraska Site
  * Plugin URI:        https://betterballotsnebraska.org/
  * Description:       The Better Ballots Nebraska website: its design, homepage, voter guide, current initiatives, news, election dates and sign-ups, all edited from one Better Ballots menu.
- * Version:           2.0.1
+ * Version:           2.0.2
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            Better Ballots Nebraska
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BBN_VERSION', '2.0.1' );
+define( 'BBN_VERSION', '2.0.2' );
 define( 'BBN_DB_VERSION', '1' );
 define( 'BBN_FILE', __FILE__ );
 define( 'BBN_DIR', plugin_dir_path( __FILE__ ) );

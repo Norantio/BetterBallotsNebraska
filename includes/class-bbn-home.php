@@ -55,6 +55,7 @@ class BBN_Home {
 				'help'   => __( 'The list comes from Better Ballots → Reforms: “Working on it” reforms are listed, and “Now law” ones get a stamped card.', 'bbn-site' ),
 				'fields' => array(
 					'eyebrow' => array( 'label' => __( 'Small label', 'bbn-site' ), 'type' => 'text', 'default' => 'What we stand for' ),
+					'style'   => array( 'label' => __( 'Background color', 'bbn-site' ), 'type' => 'select', 'default' => 'sky', 'options' => array( 'sky' => __( 'Sky blue', 'bbn-site' ), 'light' => __( 'Light (same as the page)', 'bbn-site' ), 'red' => __( 'Red', 'bbn-site' ) ), 'help' => __( 'Pick a color different from the sections above and below it.', 'bbn-site' ) ),
 				),
 			),
 			'initiatives' => array(
