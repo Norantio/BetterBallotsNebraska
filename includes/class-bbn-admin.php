@@ -29,6 +29,7 @@ class BBN_Admin {
 			3
 		);
 		add_submenu_page( 'bbn', __( 'Dashboard', 'bbn-site' ), __( 'Dashboard', 'bbn-site' ), 'edit_pages', 'bbn', array( __CLASS__, 'render_dashboard' ) );
+		add_submenu_page( 'bbn', __( 'Homepage', 'bbn-site' ), __( 'Homepage', 'bbn-site' ), 'edit_pages', 'bbn-home', array( 'BBN_Home', 'render_admin' ) );
 	}
 
 	public static function menu_children() {
@@ -56,6 +57,22 @@ class BBN_Admin {
 		wp_enqueue_style( 'bbn-admin', BBN_URL . 'assets/css/admin.css', array(), BBN_VERSION );
 		wp_enqueue_script( 'bbn-admin', BBN_URL . 'assets/js/admin.js', array(), BBN_VERSION, true );
 		wp_localize_script( 'bbn-admin', 'bbnAdmin', array( 'today' => BBN_Content_Types::today() ) );
+		if ( false !== strpos( (string) $hook, 'bbn-home' ) ) {
+			wp_enqueue_media();
+			wp_enqueue_script( 'bbn-admin-home', BBN_URL . 'assets/js/admin-home.js', array( 'jquery', 'jquery-ui-sortable' ), BBN_VERSION, true );
+			wp_localize_script(
+				'bbn-admin-home',
+				'bbnHome',
+				array(
+					'pickTitle'  => __( 'Choose a logo', 'bbn-site' ),
+					'pickButton' => __( 'Use this image', 'bbn-site' ),
+					'pluginLogo' => BBN_URL . 'assets/img/bbn-logo.png',
+					'showing'    => __( 'Showing', 'bbn-site' ),
+					'hidden'     => __( 'Hidden', 'bbn-site' ),
+					'unsaved'    => __( 'You have changes that aren’t saved yet.', 'bbn-site' ),
+				)
+			);
+		}
 	}
 
 	/* ------------------------------------------------------------------ */
@@ -160,6 +177,24 @@ class BBN_Admin {
 			);
 		}
 
+		// Homepage sections that hide themselves when empty.
+		if ( ! (int) wp_count_posts( 'bbn_campaign' )->publish ) {
+			$checks[] = array(
+				'level'     => 'info',
+				'text'      => __( 'The “Current initiatives” section is hidden on the homepage until you publish at least one current initiative.', 'bbn-site' ),
+				'link'      => admin_url( 'post-new.php?post_type=bbn_campaign' ),
+				'link_text' => __( 'Add one', 'bbn-site' ),
+			);
+		}
+		if ( ! BBN_Home::get( 'news', 'cat_red' ) && ! BBN_Home::get( 'news', 'cat_sky' ) && ! BBN_Home::get( 'news', 'cat_navy' ) ) {
+			$checks[] = array(
+				'level'     => 'info',
+				'text'      => __( 'Pick up to three news topics (categories) so posts get colored tags and topic buttons.', 'bbn-site' ),
+				'link'      => admin_url( 'admin.php?page=bbn-home#bbn-sec-news' ),
+				'link_text' => __( 'Choose topics', 'bbn-site' ),
+			);
+		}
+
 		// Resources.
 		$old_check = wp_date( 'Y-m-d', time() - YEAR_IN_SECONDS );
 		$res       = get_posts( array( 'post_type' => 'bbn_resource', 'post_status' => 'publish', 'numberposts' => -1 ) );
@@ -254,12 +289,32 @@ class BBN_Admin {
 				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Starter content added. New pages were saved as drafts so you can review them before publishing.', 'bbn-site' ); ?></p></div>
 			<?php endif; ?>
 
+			<h2 class="screen-reader-text"><?php esc_html_e( 'Quick actions', 'bbn-site' ); ?></h2>
+			<div class="bbn-quick">
+				<?php
+				$quick = array(
+					array( 'dashicons-admin-home', __( 'Edit the homepage', 'bbn-site' ), admin_url( 'admin.php?page=bbn-home' ) ),
+					array( 'dashicons-megaphone', __( 'Write a news post', 'bbn-site' ), admin_url( 'post-new.php' ) ),
+					array( 'dashicons-flag', __( 'Add a current initiative', 'bbn-site' ), admin_url( 'post-new.php?post_type=bbn_campaign' ) ),
+					array( 'dashicons-calendar-alt', __( 'Add an election date', 'bbn-site' ), admin_url( 'post-new.php?post_type=bbn_key_date' ) ),
+					array( 'dashicons-groups', __( 'See sign-ups', 'bbn-site' ), current_user_can( 'manage_options' ) ? admin_url( 'admin.php?page=bbn-signups' ) : '' ),
+					array( 'dashicons-external', __( 'View the website', 'bbn-site' ), home_url( '/' ) ),
+				);
+				foreach ( $quick as $q ) {
+					if ( $q[2] ) {
+						printf( '<a class="bbn-quick__item" href="%1$s"><span class="dashicons %2$s" aria-hidden="true"></span>%3$s</a>', esc_url( $q[2] ), esc_attr( $q[0] ), esc_html( $q[1] ) );
+					}
+				}
+				?>
+			</div>
+
 			<div class="bbn-stats">
 				<?php
 				$stats = array(
 					array( __( 'Sign-ups', 'bbn-site' ), BBN_Signups::count(), current_user_can( 'manage_options' ) ? admin_url( 'admin.php?page=bbn-signups' ) : '' ),
 					array( __( 'New sign-ups', 'bbn-site' ), BBN_Signups::count( 'new' ), current_user_can( 'manage_options' ) ? admin_url( 'admin.php?page=bbn-signups&status=new' ) : '' ),
-					array( __( 'Initiatives', 'bbn-site' ), (int) wp_count_posts( 'bbn_initiative' )->publish, admin_url( 'edit.php?post_type=bbn_initiative' ) ),
+					array( __( 'Current initiatives', 'bbn-site' ), (int) wp_count_posts( 'bbn_campaign' )->publish, admin_url( 'edit.php?post_type=bbn_campaign' ) ),
+					array( __( 'Reforms', 'bbn-site' ), (int) wp_count_posts( 'bbn_initiative' )->publish, admin_url( 'edit.php?post_type=bbn_initiative' ) ),
 					array( __( 'Key dates', 'bbn-site' ), (int) wp_count_posts( 'bbn_key_date' )->publish, admin_url( 'edit.php?post_type=bbn_key_date' ) ),
 					array( __( 'Resources', 'bbn-site' ), (int) wp_count_posts( 'bbn_resource' )->publish, admin_url( 'edit.php?post_type=bbn_resource' ) ),
 				);
@@ -295,7 +350,7 @@ class BBN_Admin {
 
 			<?php if ( current_user_can( 'manage_options' ) ) : ?>
 			<h2><?php esc_html_e( 'Starter content', 'bbn-site' ); ?></h2>
-			<p><?php esc_html_e( 'Adds the three reform initiatives, two recent wins now in law, existing podcast resources, and draft Voter Guide pages written from Nebraska Secretary of State information. Pages are created as drafts. Running it again skips anything already created.', 'bbn-site' ); ?></p>
+			<p><?php esc_html_e( 'Adds the three news topics (Initiative updates, Explainers, In the news), the three reforms and two that are now law, the existing podcast resources, and draft Voter Guide pages written from Nebraska Secretary of State information. Pages are created as drafts. Running it again skips anything already created.', 'bbn-site' ); ?></p>
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<input type="hidden" name="action" value="bbn_starter_content">
 				<?php wp_nonce_field( 'bbn_starter_content' ); ?>
@@ -325,7 +380,7 @@ class BBN_Admin {
 			'organization' => __( 'Organization', 'bbn-site' ),
 			'links'        => __( 'Voter links', 'bbn-site' ),
 			'signups'      => __( 'Sign-ups', 'bbn-site' ),
-			'appearance'   => __( 'Appearance', 'bbn-site' ),
+			'appearance'   => __( 'Look & layout', 'bbn-site' ),
 			'cleanup'      => __( 'Cleanup & quality', 'bbn-site' ),
 		);
 	}
@@ -461,16 +516,18 @@ class BBN_Admin {
 						break;
 
 					case 'appearance':
-						self::color_row( 'color_primary', __( 'Primary color', 'bbn-site' ) );
-						self::color_row( 'color_accent', __( 'Accent color', 'bbn-site' ) );
-						self::color_row( 'color_text', __( 'Text color', 'bbn-site' ) );
-						self::color_row( 'color_background', __( 'Background color', 'bbn-site' ) );
-						echo '<tr><th scope="row"><label for="bbn-font_headings">' . esc_html__( 'Heading font', 'bbn-site' ) . '</label></th><td><select id="bbn-font_headings" name="' . esc_attr( self::field_name( 'font_headings' ) ) . '">';
-						foreach ( array( 'serif' => __( 'Serif (Georgia)', 'bbn-site' ), 'sans' => __( 'Sans-serif (system)', 'bbn-site' ), 'theme' => __( 'Use the theme’s font', 'bbn-site' ) ) as $v => $label ) {
-							echo '<option value="' . esc_attr( $v ) . '" ' . selected( BBN_Settings::get( 'font_headings' ), $v, false ) . '>' . esc_html( $label ) . '</option>';
+						echo '<tr><th scope="row"><label for="bbn-layout_scope">' . esc_html__( 'Use the Better Ballots design on', 'bbn-site' ) . '</label></th><td><select id="bbn-layout_scope" name="' . esc_attr( self::field_name( 'layout_scope' ) ) . '">';
+						foreach ( array( 'site' => __( 'The whole site (recommended)', 'bbn-site' ), 'home' => __( 'The homepage only', 'bbn-site' ), 'off' => __( 'Nowhere — use the theme’s design', 'bbn-site' ) ) as $v => $label ) {
+							echo '<option value="' . esc_attr( $v ) . '" ' . selected( BBN_Settings::get( 'layout_scope' ), $v, false ) . '>' . esc_html( $label ) . '</option>';
 						}
-						echo '</select></td></tr>';
-						self::checkbox_row( 'global_styles', __( 'Site-wide styling', 'bbn-site' ), __( 'Apply the colors and fonts to headings, links, buttons and page width across the whole site, not just plugin content.', 'bbn-site' ) );
+						echo '</select><p class="description">' . esc_html__( 'The design brings its own header, menu and footer. The menu links come from Appearance → Menus (“Better Ballots: top menu”); until you set one up, sensible links are shown.', 'bbn-site' ) . '</p></td></tr>';
+						self::color_row( 'color_navy', __( 'Navy (text and dark bands)', 'bbn-site' ) );
+						self::color_row( 'color_red', __( 'Red (buttons and highlights)', 'bbn-site' ) );
+						self::color_row( 'color_sky', __( 'Sky blue (small accents)', 'bbn-site' ) );
+						echo '<tr><td colspan="2"><p class="description">' . esc_html__( 'These are the logo’s colors. Change them only if the brand colors change.', 'bbn-site' ) . '</p></td></tr>';
+						self::checkbox_row( 'theme_switch', __( 'Display switch', 'bbn-site' ), __( 'Show “Display: Light · Dark · High contrast” in the footer', 'bbn-site' ) );
+						self::text_row( 'footer_note', __( 'Footer note', 'bbn-site' ), 'text', __( 'Small print at the very bottom, such as a “paid for by” line. Leave empty to hide.', 'bbn-site' ) );
+						self::checkbox_row( 'global_styles', __( 'Theme pages', 'bbn-site' ), __( 'When the Better Ballots design is off for a page, still apply the brand colors and fonts to it', 'bbn-site' ) );
 						break;
 
 					case 'cleanup':
@@ -495,10 +552,63 @@ class BBN_Admin {
 	/* ------------------------------------------------------------------ */
 
 	public static function render_help() {
+		$faq = array(
+			array(
+				__( 'Change words or buttons on the homepage', 'bbn-site' ),
+				__( 'Go to Better Ballots → Homepage. Click a section’s name to open it, change the text, then click “Save homepage”. Changes show on the site straight away. If something goes wrong, “Reset this section” puts back the original wording.', 'bbn-site' ),
+			),
+			array(
+				__( 'Hide a homepage section or change the order', 'bbn-site' ),
+				__( 'In Better Ballots → Homepage, untick “Show this section” to hide it. To move a section, drag its box by the handle on the left, or use the ↑ and ↓ arrows. Then save.', 'bbn-site' ),
+			),
+			array(
+				__( 'Add or update a current initiative (bill, petition, local effort)', 'bbn-site' ),
+				__( 'Go to Better Ballots → Current Initiatives → Add New. Give it a name and a one- or two-sentence summary in the Excerpt box. In “Card details”, pick what kind of effort it is and where it is now; the card’s progress dots update from that. Add a button so visitors know what to do. When it moves forward, just change “Where is it now?”. When it’s over, untick it from the homepage or move it to the trash.', 'bbn-site' ),
+			),
+			array(
+				__( 'Show the newest post about an initiative on its card', 'bbn-site' ),
+				__( 'Give the initiative its own news category (Posts → Categories), choose that category in the initiative’s “News category” box, and put posts about it in that category. The card always links to the newest one.', 'bbn-site' ),
+			),
+			array(
+				__( 'Write a news post', 'bbn-site' ),
+				__( 'Go to Posts → Add New. Write the post, choose one of your topics under Categories, and set a featured image if you have one. The homepage’s “Stay informed” section picks it up automatically. To keep a post in the big featured spot, tick “Stick to the top of the blog” in the post’s settings.', 'bbn-site' ),
+			),
+			array(
+				__( 'Add election dates', 'bbn-site' ),
+				__( 'Go to Better Ballots → Key Dates → Add New. Enter the date, choose a category and paste the link to the Secretary of State’s calendar as the source. Past dates disappear from the site by themselves.', 'bbn-site' ),
+			),
+			array(
+				__( 'Mark a reform as passed', 'bbn-site' ),
+				__( 'Go to Better Ballots → Reforms, open the reform, set Status to “Now law” and write a short note such as “LB 20 · 2024”. It moves from the list to a stamped card.', 'bbn-site' ),
+			),
+			array(
+				__( 'Change the menu at the top', 'bbn-site' ),
+				__( 'Go to Appearance → Menus. Create a menu, add the pages you want, and tick “Better Ballots: top menu” under Menu Settings. Do the same with “Better Ballots: footer menu” for the footer. Until you do, the site shows a sensible set of links.', 'bbn-site' ),
+			),
+			array(
+				__( 'See who signed up', 'bbn-site' ),
+				__( 'Better Ballots → Sign-ups. Use “Export CSV” to open the list in Excel or Google Sheets. Mark people as Contacted or Active volunteer to keep track.', 'bbn-site' ),
+			),
+			array(
+				__( 'Keep the voter information correct', 'bbn-site' ),
+				__( 'Each election cycle, update the key dates and check the official links in Settings → Voter links. When you’ve checked a page, open it and click “Mark reviewed today”. The Dashboard lists anything overdue.', 'bbn-site' ),
+			),
+		);
 		?>
-		<div class="wrap bbn-admin">
-			<h1><?php esc_html_e( 'Help & shortcodes', 'bbn-site' ); ?></h1>
-			<p><?php esc_html_e( 'Add any of these to a page with the Shortcode block. Content comes from the Better Ballots menu, so you update it in one place.', 'bbn-site' ); ?></p>
+		<div class="wrap bbn-admin bbn-help">
+			<h1><?php esc_html_e( 'Help: how do I…', 'bbn-site' ); ?></h1>
+			<p class="bbn-lead"><?php esc_html_e( 'Short answers to the things you’ll do most. Nothing here can break the site: you can always undo a change by editing it again.', 'bbn-site' ); ?></p>
+			<div class="bbn-faq">
+				<?php foreach ( $faq as $i => $item ) : ?>
+					<details <?php echo 0 === $i ? 'open' : ''; ?>>
+						<summary><?php echo esc_html( $item[0] ); ?></summary>
+						<p><?php echo esc_html( $item[1] ); ?></p>
+					</details>
+				<?php endforeach; ?>
+			</div>
+
+			<h2><?php esc_html_e( 'For whoever maintains the site: shortcodes', 'bbn-site' ); ?></h2>
+			<p><?php esc_html_e( 'Add these to any page with the Shortcode block. Content comes from the Better Ballots menu, so you update it in one place.', 'bbn-site' ); ?></p>
 			<table class="widefat striped bbn-help-table">
 				<thead><tr><th><?php esc_html_e( 'Shortcode', 'bbn-site' ); ?></th><th><?php esc_html_e( 'What it shows', 'bbn-site' ); ?></th></tr></thead>
 				<tbody>
@@ -507,15 +617,7 @@ class BBN_Admin {
 				<?php endforeach; ?>
 				</tbody>
 			</table>
-			<h2><?php esc_html_e( 'Voter link keys', 'bbn-site' ); ?></h2>
-			<p><code><?php echo esc_html( implode( ', ', array_keys( BBN_Settings::get( 'links' ) ) ) ); ?></code></p>
-			<h2><?php esc_html_e( 'Keeping the site current', 'bbn-site' ); ?></h2>
-			<ol>
-				<li><?php esc_html_e( 'Each election cycle, add the key dates from the Secretary of State’s official calendar, with a source link on each.', 'bbn-site' ); ?></li>
-				<li><?php esc_html_e( 'When you confirm a page’s facts, click “Mark reviewed today” in the page editor sidebar.', 'bbn-site' ); ?></li>
-				<li><?php esc_html_e( 'When a bill passes or dies, update its initiative’s status and bill fields.', 'bbn-site' ); ?></li>
-				<li><?php esc_html_e( 'Work through the Dashboard’s content-health list until it is clear.', 'bbn-site' ); ?></li>
-			</ol>
+			<p><?php esc_html_e( 'Voter link keys:', 'bbn-site' ); ?> <code><?php echo esc_html( implode( ', ', array_keys( BBN_Settings::get( 'links' ) ) ) ); ?></code></p>
 		</div>
 		<?php
 	}

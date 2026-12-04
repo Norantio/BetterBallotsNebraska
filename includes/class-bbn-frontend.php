@@ -42,31 +42,15 @@ class BBN_Frontend {
 	}
 
 	public static function enqueue() {
-		wp_enqueue_style( 'bbn-site', BBN_URL . 'assets/css/bbn.css', array(), BBN_VERSION );
+		wp_enqueue_style( 'bbn-fonts', BBN_URL . 'assets/css/fonts.css', array(), BBN_VERSION );
+		wp_enqueue_style( 'bbn-site', BBN_URL . 'assets/css/bbn.css', array( 'bbn-fonts' ), BBN_VERSION );
 		wp_add_inline_style( 'bbn-site', self::css_variables() );
+		wp_enqueue_script( 'bbn-site', BBN_URL . 'assets/js/bbn.js', array(), BBN_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	}
 
 	public static function css_variables() {
-		$s     = BBN_Settings::all();
-		$fonts = array(
-			'serif' => 'Georgia, "Iowan Old Style", "Times New Roman", serif',
-			'sans'  => 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
-			'theme' => 'inherit',
-		);
-		$vars = array(
-			'--bbn-primary'       => $s['color_primary'],
-			'--bbn-accent'        => $s['color_accent'],
-			'--bbn-text'          => $s['color_text'],
-			'--bbn-bg'            => $s['color_background'],
-			'--bbn-on-primary'    => self::readable_on( $s['color_primary'] ),
-			'--bbn-on-accent'     => self::readable_on( $s['color_accent'] ),
-			'--bbn-font-headings' => isset( $fonts[ $s['font_headings'] ] ) ? $fonts[ $s['font_headings'] ] : $fonts['serif'],
-		);
-		$css = ':root{';
-		foreach ( $vars as $k => $v ) {
-			$css .= $k . ':' . $v . ';';
-		}
-		$css .= '}';
+		$s   = BBN_Settings::all();
+		$css = ':root{--bbn-navy:' . $s['color_navy'] . ';--bbn-red:' . $s['color_red'] . ';--bbn-sky:' . $s['color_sky'] . ';--bbn-on-red:' . self::readable_on( $s['color_red'] ) . '}';
 		if ( $s['hide_template_bits'] ) {
 			// Sharing buttons, related posts, comment areas and the WordPress.com footer credit.
 			$css .= '.sharedaddy,.sd-sharing-enabled,#jp-relatedposts,.jp-relatedposts,#comments,.comments-area,.wp-block-comments,.wp-block-post-comments-form,.wpcom-actionbar-placeholder,.wp-block-jetpack-sharing-buttons,.powered-by-wordpress,.site-info .imprint,.is-style-wpcom-credit,.wp-block-site-credit{display:none!important}';
@@ -97,7 +81,7 @@ class BBN_Frontend {
 
 	public static function body_class( $classes ) {
 		$classes[] = 'bbn-site';
-		if ( BBN_Settings::get( 'global_styles' ) ) {
+		if ( BBN_Settings::get( 'global_styles' ) && ! BBN_Layout::which() ) {
 			$classes[] = 'bbn-styled';
 		}
 		return $classes;

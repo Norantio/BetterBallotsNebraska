@@ -1,91 +1,94 @@
 # Better Ballots Nebraska Site
 
-A WordPress plugin that carries the overhaul of [betterballotsnebraska.org](https://betterballotsnebraska.org/): the look and feel, a factual Voter Guide, and one **Better Ballots** admin menu for managing initiatives, election dates, resources, voter links and sign-ups.
+The WordPress plugin behind [betterballotsnebraska.org](https://betterballotsnebraska.org/). It holds the whole website's design, the homepage, the voter guide, current initiatives, news, election dates and sign-ups. Everything is edited from one **Better Ballots** menu in wp-admin, written for editors with no WordPress experience.
 
-Everything lives in the plugin, so the site keeps working with whatever theme is active.
+## For editors: where things live
 
-> **Can’t upload plugins?** The [`block-kit/`](block-kit/) folder has the same pages and look built from WordPress’s built-in blocks: synced patterns, page layouts, custom CSS and a step-by-step build guide.
-
-## What it does
-
-| Area | What you get |
+| To change… | Go to |
 | --- | --- |
-| **Dashboard** | Counts, plus a *Content health* list: pages not reviewed recently, no upcoming election dates, dates without a source, bills to re-check, resources without dates, images without alt text, the leftover “Hello world!” post, and missing settings. |
-| **Initiatives** | The reforms (open primaries, ranked choice voting, voting access) and wins now in law. Status, current bill and link, “learn more” page. |
-| **Key Dates** | Registration deadlines, mail and early voting dates, election days. Each has a category, an election label and an official source link. Past dates drop off the site automatically. |
-| **Resources** | Videos, podcasts, articles and research, with published and link-checked dates. Videos and audio can embed. |
-| **Sign-ups** | A native “Join the Movement” form, stored in WordPress, with a list you can search, filter by status, bulk-update and export to CSV. Includes spam protection and WordPress privacy export/erase. |
-| **Settings** | Organization info and social links; official Nebraska voter links; sign-up form text and fields; colors and heading font; cleanup switches. |
-| **Pages** | Every page gets a *Last reviewed* date (with a “Mark reviewed today” button) and a search/social summary. |
-| **Cleanup** | Turns off comments; hides share buttons, related posts and the WordPress.com footer credit; strips tracking parameters (`fbclid`, `utm_…`) from links; fixes “(no title)” link previews. |
+| Any words, buttons or the order of homepage sections | **Better Ballots → Homepage** |
+| Bill, petition and local-effort cards (with progress dots) | **Better Ballots → Current Initiatives** |
+| The “What we stand for” list and “Now law” stamps | **Better Ballots → Reforms** |
+| News (shows in “Stay informed”) | **Posts → Add New**, pick a topic under Categories |
+| Election deadlines | **Better Ballots → Key Dates** |
+| Who signed up (and CSV export) | **Better Ballots → Sign-ups** |
+| Top and footer menus | **Appearance → Menus** (“Better Ballots: top menu” / “footer menu”) |
+| Contact email, social links, colors, footer note | **Better Ballots → Settings** |
+| Step-by-step answers | **Better Ballots → Help** |
+
+The **Dashboard** has one-click buttons for the common jobs and a “Content health” list of anything that needs attention, such as pages not reviewed recently, missing election dates or images without alt text.
+
+## What the plugin does
+
+- **Design:** its own header, menu, footer and templates for the homepage, pages, posts, news listings, search and “page not found”, so the site looks the same whatever theme is active. **Settings → Look & layout** can limit it to the homepage or turn it off.
+- **Homepage sections:** top of the page (logo plus three ballot-style lines), current initiatives, stay informed, three voter-step panels, what we stand for, and join the movement. Sections with no content hide themselves.
+- **Display modes:** Light, Dark and High contrast, switched from the footer and remembered for each visitor.
+- **Brand:** navy #002a86, red #e41c38 and sky #04abec, all editable. Fonts (Archivo, Public Sans, Martian Mono) are bundled, so no requests go to Google.
+- **Accessibility:** keyboard-friendly menu, visible focus, labels on every control, color never used alone to carry meaning, and motion turned off for visitors who prefer reduced motion.
+- **Voter information:** official Nebraska voter links, key dates (past dates hide themselves), a last-reviewed date on every page, and draft voter-guide pages written from Secretary of State material.
+- **Sign-ups:** a native form with spam protection, a searchable list, statuses, CSV export, and WordPress’s privacy export and erase tools.
+- **Cleanup:** comments off, template leftovers hidden, tracking parameters stripped from links, and proper titles for search results and link previews.
+
+## Installing or updating
+
+1. Download `bbn-site.zip` from this repository’s **Releases** (or **Actions → latest run → Artifacts**).
+2. In WordPress: **Plugins → Add New → Upload Plugin**, choose the zip, then **Activate** (or **Replace current with uploaded** when updating).
+3. First time only: **Better Ballots → Dashboard → Add starter content**, review the draft pages and publish them. Then work through the Dashboard’s content-health list.
+4. Optional: set up **Appearance → Menus** so the menus match the site’s pages.
+
+Requires WordPress 6.3 or newer and PHP 7.4 or newer. On WordPress.com, uploading a custom plugin needs a plan that allows it.
+
+> If the **block-kit** CSS (Path B) was ever pasted into Additional CSS, remove it once this plugin is active, because it overrides the plugin’s styles.
 
 ## Shortcodes
 
-Add these to any page with the **Shortcode** block. The full list is also under **Better Ballots → Help**.
+For pages built in the editor. The full list is also under **Better Ballots → Help**.
 
 | Shortcode | Shows |
 | --- | --- |
 | `[bbn_voter_links keys="voter_id,state_id"]` | Cards linking to official voter tools (`style="list"` for a plain list) |
 | `[bbn_key_dates category="mail,early" limit="5"]` | Upcoming dates (`election="…"`, `show_past="1"`) |
-| `[bbn_initiatives status="active"]` | Initiative cards (`active`, `won`, `watching`, `archived`) |
+| `[bbn_initiatives status="active"]` | Reform cards |
 | `[bbn_resources type="video"]` | Resource cards |
 | `[bbn_signup_form]` | The sign-up form (`heading="none"` hides its heading) |
 | `[bbn_join_button text="Join the Movement"]` | Button to the Join page |
 | `[bbn_contact]` | Contact email and social links |
 | `[bbn_last_reviewed]` | The page’s last-reviewed date |
 
-## Starter content
-
-**Better Ballots → Dashboard → Add starter content** creates:
-
-- Initiatives: Open primaries, Ranked choice voting, Voting access, and two now-law items (free state ID for voting, LB 514, 2023; rights restored after a sentence, LB 20, 2024).
-- The four podcast and video resources from the old Research page.
-- **Draft** pages: Voter Guide, with Register to Vote, Voter ID, Vote Early or by Mail, Election Day, Voting After a Felony Conviction and Key Dates under it, plus Join the Movement. The text is drawn from Nebraska Secretary of State material. Review each page, then publish it and click *Mark reviewed today*.
-
-Key dates are not pre-filled. Add them from the Secretary of State’s official election calendar each cycle.
-
-## Installing
-
-> **WordPress.com note:** WordPress.com allows uploading custom plugins only on the **Business plan or higher**. On a lower plan, upgrade or move the site to a regular WordPress host first.
-
-1. Download the latest `bbn-site.zip` from the repository’s **Releases** (or **Actions → latest run → Artifacts**).
-2. In WordPress: **Plugins → Add New → Upload Plugin**, choose the zip, then **Activate**.
-3. Open **Better Ballots → Settings** and fill in the contact email, social links and sign-up alert email.
-4. Run **Add starter content**, review the draft pages, and publish them.
-5. Add the new pages to the site menu (**Appearance → Menus** or the Site Editor).
-
-Requires WordPress 6.3+ and PHP 7.4+.
-
 ## Data and privacy
 
-- Sign-ups are stored in the `{prefix}bbn_signups` table. Re-submitting with the same email updates the record and never blanks earlier answers.
-- Spam protection uses a hidden honeypot field, a minimum fill time and a per-IP hourly limit. It doesn’t use nonces, because those break on cached pages for logged-out visitors.
-- Exported CSVs neutralize spreadsheet formulas in user-entered values.
-- **Tools → Export/Erase Personal Data** covers sign-ups, and suggested wording is added to the privacy policy guide.
-- Deleting the plugin **keeps** sign-ups and content. To remove everything on delete, add `define( 'BBN_DELETE_DATA', true );` to `wp-config.php` first.
+- Sign-ups are stored in the `{prefix}bbn_signups` table. A repeat sign-up with the same email updates the record and never blanks earlier answers.
+- Spam protection uses a honeypot, a minimum fill time and an hourly per-IP limit. It doesn’t use nonces, because those break on cached pages.
+- Exported CSVs neutralize spreadsheet formulas.
+- Homepage wording is stored in the `bbn_home` option, and settings in `bbn_settings`.
+- Deleting the plugin **keeps** all content and sign-ups. To remove everything on delete, add `define( 'BBN_DELETE_DATA', true );` to `wp-config.php` first.
 
 ## Development
 
 ```
-bbn-site.php                 Plugin header and bootstrap
+bbn-site.php                    Plugin header and bootstrap
 includes/
-  class-bbn-settings.php     Options, defaults, sanitizing
-  class-bbn-content-types.php Initiatives, Key Dates, Resources, page fields
-  class-bbn-signups.php      Form, storage, admin list, CSV, privacy tools
-  class-bbn-shortcodes.php   Front-end output
-  class-bbn-frontend.php     Styles, cleanup, meta tags
-  class-bbn-admin.php        Menu, dashboard, settings screens, help
-  class-bbn-install.php      Activation, upgrades, starter content
-assets/css/bbn.css           Front-end styles (CSS variables)
-assets/css/admin.css         Admin styles
-assets/js/admin.js           Admin helpers
-uninstall.php                Opt-in data removal
+  class-bbn-settings.php        Options, defaults, sanitizing
+  class-bbn-home.php            Homepage content and its editing screen
+  class-bbn-layout.php          Templates, header/menu/footer, homepage sections
+  class-bbn-content-types.php   Current Initiatives, Reforms, Key Dates, Resources, page fields
+  class-bbn-signups.php         Form, storage, admin list, CSV, privacy tools
+  class-bbn-shortcodes.php      Shortcodes
+  class-bbn-frontend.php        Assets, cleanup, meta tags
+  class-bbn-admin.php           Menu, dashboard, settings, help
+  class-bbn-install.php         Activation, upgrades, starter content
+templates/                      front, page, single, archive, 404
+assets/css/bbn.css              Front-end design (tokens, modes, sections, shortcodes)
+assets/css/fonts.css            Bundled font faces
+assets/js/bbn.js                Display switch and phone menu
+assets/js/admin-home.js         Homepage editor (reorder, logo picker)
+assets/fonts/                   Archivo, Public Sans, Martian Mono (SIL OFL)
+assets/img/bbn-logo.png         Default logo
+block-kit/                      Path B: the earlier no-plugin version (not shipped in the zip)
 ```
 
-Continuous integration lints every PHP file on PHP 7.4 and 8.3. Pushing a tag such as `v1.0.1` builds `bbn-site.zip` and attaches it to a GitHub release.
-
-To make a release: bump `Version` in `bbn-site.php` and `BBN_VERSION`, add a line to `CHANGELOG.md`, then `git tag v1.0.1 && git push --tags`.
+CI lints every PHP file on PHP 7.4 and 8.3. Pushing a tag such as `v2.0.1` builds `bbn-site.zip` and attaches it to a GitHub release. To release, bump `Version` in `bbn-site.php` and `BBN_VERSION`, add a changelog entry, then run `git tag v2.0.1 && git push --tags`.
 
 ## License
 
-GPL-2.0-or-later
+GPL-2.0-or-later. Bundled fonts: SIL Open Font License 1.1 (see `assets/fonts/LICENSE-fonts.txt`).

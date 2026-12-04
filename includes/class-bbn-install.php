@@ -88,9 +88,35 @@ class BBN_Install {
 	}
 
 	public static function starter_content() {
+		self::starter_topics();
 		self::starter_initiatives();
 		self::starter_resources();
 		self::starter_pages();
+	}
+
+	/** The three news topics, wired to the homepage's colored tags if none are chosen yet. */
+	private static function starter_topics() {
+		$topics = array(
+			'cat_red'  => array( 'Initiative updates', 'News on the bills, petitions and local efforts we’re working on.' ),
+			'cat_sky'  => array( 'Explainers', 'How ranked choice voting, open primaries and voting in Nebraska work.' ),
+			'cat_navy' => array( 'In the news', 'Coverage, op-eds and interviews about our work.' ),
+		);
+		$home = get_option( BBN_Home::OPTION, array() );
+		$home = is_array( $home ) ? $home : array();
+		foreach ( $topics as $key => $t ) {
+			$term = term_exists( $t[0], 'category' );
+			if ( ! $term ) {
+				$term = wp_insert_term( $t[0], 'category', array( 'description' => $t[1] ) );
+			}
+			if ( is_wp_error( $term ) ) {
+				continue;
+			}
+			$id = (int) ( is_array( $term ) ? $term['term_id'] : $term );
+			if ( empty( $home['news'][ $key ] ) ) {
+				$home['news'][ $key ] = $id;
+			}
+		}
+		update_option( BBN_Home::OPTION, $home, false );
 	}
 
 	private static function starter_initiatives() {

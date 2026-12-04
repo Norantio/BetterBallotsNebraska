@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.0.0 — 2026-12-04
+
+The new design, editable by people with no WordPress experience.
+
+- New site-wide design in the brand colors (navy, red, sky blue): its own header, menu, footer, homepage, page, post and news templates, independent of the theme. Can be limited to the homepage or turned off.
+- **Better Ballots → Homepage**: every homepage section in plain-language form fields, with show/hide, drag-to-reorder (or arrow buttons), a logo picker and per-section reset.
+- **Current Initiatives**: bill, petition and local-effort cards with a five-step progress tracker and a link to the latest related news post.
+- “Reforms” (formerly Initiatives) drive the “What we stand for” list and “Now law” stamps.
+- “Stay informed” news section with a featured post (sticky or newest), topic tags and topic buttons; restyled post pages and news listings.
+- Footer display switch: Light, Dark and High contrast, remembered per visitor.
+- Hand-inked ballot ovals in the homepage headline.
+- Fonts bundled with the plugin (no Google Fonts requests).
+- Dashboard quick actions and new health checks; Help rewritten as “How do I…” answers.
+- Starter content now creates the three news topics and connects them to the homepage.
+
 ## 1.0.0 — 2026-12-04
 
 First release.

@@ -106,12 +106,13 @@ class BBN_Settings {
 			'signup_show_phone'  => 0,
 			'signup_show_county' => 1,
 			'signup_consent'     => 'I agree to receive emails from Better Ballots Nebraska. I can unsubscribe at any time.',
-			// Appearance.
-			'color_primary'      => '#1d3557',
-			'color_accent'       => '#e9a03b',
-			'color_text'         => '#1f2933',
-			'color_background'   => '#ffffff',
-			'font_headings'      => 'serif',
+			// Layout and appearance.
+			'layout_scope'       => 'site',
+			'theme_switch'       => 1,
+			'footer_note'        => 'Paid for by Better Ballots Nebraska.',
+			'color_navy'         => '#002a86',
+			'color_red'          => '#e41c38',
+			'color_sky'          => '#04abec',
 			'global_styles'      => 1,
 			// Cleanup and quality.
 			'disable_comments'   => 1,
@@ -174,7 +175,7 @@ class BBN_Settings {
 		$input   = is_array( $input ) ? $input : array();
 		$out     = $current;
 
-		$text_fields = array( 'org_name', 'tagline', 'signup_heading', 'signup_success', 'font_headings' );
+		$text_fields = array( 'org_name', 'tagline', 'signup_heading', 'signup_success', 'footer_note' );
 		foreach ( $text_fields as $f ) {
 			if ( isset( $input[ $f ] ) ) {
 				$out[ $f ] = sanitize_text_field( wp_unslash( $input[ $f ] ) );
@@ -196,14 +197,15 @@ class BBN_Settings {
 				$out[ $f ] = esc_url_raw( wp_unslash( $input[ $f ] ) );
 			}
 		}
-		foreach ( array( 'color_primary', 'color_accent', 'color_text', 'color_background' ) as $f ) {
+		foreach ( array( 'color_navy', 'color_red', 'color_sky' ) as $f ) {
 			if ( isset( $input[ $f ] ) ) {
 				$color     = sanitize_hex_color( wp_unslash( $input[ $f ] ) );
 				$out[ $f ] = $color ? $color : self::defaults()[ $f ];
 			}
 		}
-		if ( isset( $input['font_headings'] ) && ! in_array( $out['font_headings'], array( 'serif', 'sans', 'theme' ), true ) ) {
-			$out['font_headings'] = 'serif';
+		if ( isset( $input['layout_scope'] ) ) {
+			$scope               = sanitize_key( $input['layout_scope'] );
+			$out['layout_scope'] = in_array( $scope, array( 'site', 'home', 'off' ), true ) ? $scope : 'site';
 		}
 		foreach ( array( 'join_page_id', 'review_days' ) as $f ) {
 			if ( isset( $input[ $f ] ) ) {
@@ -217,7 +219,7 @@ class BBN_Settings {
 		// Checkboxes: only touch the ones belonging to the tab that was submitted.
 		$tab_checkboxes = array(
 			'signups'    => array( 'signup_show_phone', 'signup_show_county' ),
-			'appearance' => array( 'global_styles' ),
+			'appearance' => array( 'global_styles', 'theme_switch' ),
 			'cleanup'    => array( 'disable_comments', 'hide_template_bits', 'clean_links', 'meta_tags', 'show_reviewed' ),
 		);
 		$tab = isset( $input['_tab'] ) ? sanitize_key( $input['_tab'] ) : '';

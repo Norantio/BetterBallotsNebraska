@@ -23,6 +23,10 @@ class BBN_Content_Types {
 		add_filter( 'manage_bbn_initiative_posts_columns', array( __CLASS__, 'initiative_columns' ) );
 		add_action( 'manage_bbn_initiative_posts_custom_column', array( __CLASS__, 'initiative_column_value' ), 10, 2 );
 
+		add_filter( 'manage_bbn_campaign_posts_columns', array( __CLASS__, 'campaign_columns' ) );
+		add_action( 'manage_bbn_campaign_posts_custom_column', array( __CLASS__, 'campaign_column_value' ), 10, 2 );
+		add_filter( 'enter_title_here', array( __CLASS__, 'title_placeholder' ), 10, 2 );
+
 		add_filter( 'manage_bbn_resource_posts_columns', array( __CLASS__, 'resource_columns' ) );
 		add_action( 'manage_bbn_resource_posts_custom_column', array( __CLASS__, 'resource_column_value' ), 10, 2 );
 	}
@@ -38,6 +42,45 @@ class BBN_Content_Types {
 			'watching' => __( 'Watching', 'bbn-site' ),
 			'archived' => __( 'Archived', 'bbn-site' ),
 		);
+	}
+
+	public static function campaign_kinds() {
+		return array(
+			'bill'     => __( 'Bill in the Legislature', 'bbn-site' ),
+			'petition' => __( 'Ballot petition', 'bbn-site' ),
+			'local'    => __( 'Local effort (city, county, school board)', 'bbn-site' ),
+		);
+	}
+
+	/** The five progress stages shown on an initiative card, by kind. */
+	public static function campaign_stages( $kind ) {
+		$stages = array(
+			'bill'     => array( __( 'Introduced', 'bbn-site' ), __( 'Hearing', 'bbn-site' ), __( 'Committee vote', 'bbn-site' ), __( 'Floor debate', 'bbn-site' ), __( 'Signed into law', 'bbn-site' ) ),
+			'petition' => array( __( 'Drafted', 'bbn-site' ), __( 'Approved', 'bbn-site' ), __( 'Gathering signatures', 'bbn-site' ), __( 'Verified', 'bbn-site' ), __( 'On the ballot', 'bbn-site' ) ),
+			'local'    => array( __( 'Proposed', 'bbn-site' ), __( 'Discussed', 'bbn-site' ), __( 'Vote scheduled', 'bbn-site' ), __( 'Voted', 'bbn-site' ), __( 'In effect', 'bbn-site' ) ),
+		);
+		return isset( $stages[ $kind ] ) ? $stages[ $kind ] : $stages['bill'];
+	}
+
+	public static function stage_options() {
+		$out = array();
+		foreach ( range( 0, 4 ) as $i ) {
+			$b         = self::campaign_stages( 'bill' );
+			$p         = self::campaign_stages( 'petition' );
+			$out[ (string) $i ] = sprintf( '%1$d · %2$s / %3$s', $i + 1, $b[ $i ], $p[ $i ] );
+		}
+		return $out;
+	}
+
+	public static function category_options() {
+		$out   = array( '' => __( '— None —', 'bbn-site' ) );
+		$terms = get_terms( array( 'taxonomy' => 'category', 'hide_empty' => false ) );
+		if ( ! is_wp_error( $terms ) ) {
+			foreach ( $terms as $t ) {
+				$out[ (string) $t->term_id ] = $t->name;
+			}
+		}
+		return $out;
 	}
 
 	public static function date_categories() {
@@ -75,6 +118,17 @@ class BBN_Content_Types {
 					'_bbn_bill_number'    => array( 'label' => __( 'Current bill', 'bbn-site' ), 'type' => 'text', 'help' => __( 'e.g. LB 125. Leave blank if there is no live bill.', 'bbn-site' ) ),
 					'_bbn_bill_url'       => array( 'label' => __( 'Bill link', 'bbn-site' ), 'type' => 'url' ),
 					'_bbn_learn_more_url' => array( 'label' => __( 'Learn more page', 'bbn-site' ), 'type' => 'url', 'help' => __( 'Usually the page on this site about this reform.', 'bbn-site' ) ),
+				);
+			case 'bbn_campaign':
+				return array(
+					'_bbn_badge'     => array( 'label' => __( 'Status tag', 'bbn-site' ), 'type' => 'text', 'help' => __( 'A few words in the box at the top of the card, e.g. “In committee” or “Gathering signatures”.', 'bbn-site' ) ),
+					'_bbn_kind'      => array( 'label' => __( 'What kind of effort is this?', 'bbn-site' ), 'type' => 'select', 'options' => self::campaign_kinds(), 'help' => __( 'Sets the names of the five progress steps on the card.', 'bbn-site' ) ),
+					'_bbn_stage'     => array( 'label' => __( 'Where is it now?', 'bbn-site' ), 'type' => 'select', 'options' => self::stage_options(), 'help' => __( 'Steps before this one show as filled in; this one shows in red.', 'bbn-site' ) ),
+					'_bbn_label'     => array( 'label' => __( 'Small label', 'bbn-site' ), 'type' => 'text', 'help' => __( 'Shown top right of the card, e.g. “LB 123 · Legislature” or “Ballot petition”.', 'bbn-site' ) ),
+					'_bbn_btn_text'  => array( 'label' => __( 'Button text', 'bbn-site' ), 'type' => 'text', 'help' => __( 'What you want people to do, e.g. “Contact your senator”.', 'bbn-site' ) ),
+					'_bbn_btn_url'   => array( 'label' => __( 'Button link', 'bbn-site' ), 'type' => 'url' ),
+					'_bbn_news_cat'  => array( 'label' => __( 'News category for “Latest update”', 'bbn-site' ), 'type' => 'select', 'options_callback' => array( __CLASS__, 'category_options' ), 'help' => __( 'The card links to the newest post in this category. Leave as None to hide the line.', 'bbn-site' ) ),
+					'_bbn_hide_home' => array( 'label' => __( 'Hide this from the homepage', 'bbn-site' ), 'type' => 'checkbox' ),
 				);
 			case 'bbn_key_date':
 				return array(
@@ -117,11 +171,23 @@ class BBN_Content_Types {
 		);
 
 		register_post_type(
+			'bbn_campaign',
+			array_merge(
+				$common,
+				array(
+					'labels'          => self::labels( __( 'Current Initiative', 'bbn-site' ), __( 'Current Initiatives', 'bbn-site' ) ),
+					'capability_type' => 'page',
+					'supports'        => array( 'title', 'excerpt', 'page-attributes' ),
+				)
+			)
+		);
+
+		register_post_type(
 			'bbn_initiative',
 			array_merge(
 				$common,
 				array(
-					'labels'          => self::labels( __( 'Initiative', 'bbn-site' ), __( 'Initiatives', 'bbn-site' ) ),
+					'labels'          => self::labels( __( 'Reform', 'bbn-site' ), __( 'Reforms', 'bbn-site' ) ),
 					'capability_type' => 'page',
 					'supports'        => array( 'title', 'editor', 'excerpt', 'thumbnail', 'page-attributes' ),
 				)
@@ -152,7 +218,7 @@ class BBN_Content_Types {
 			)
 		);
 
-		foreach ( array( 'bbn_initiative', 'bbn_key_date', 'bbn_resource', 'page' ) as $type ) {
+		foreach ( array( 'bbn_initiative', 'bbn_campaign', 'bbn_key_date', 'bbn_resource', 'page' ) as $type ) {
 			foreach ( self::fields( $type ) as $key => $field ) {
 				register_post_meta(
 					$type,
@@ -196,7 +262,8 @@ class BBN_Content_Types {
 
 	public static function add_meta_boxes() {
 		$titles = array(
-			'bbn_initiative' => __( 'Initiative details', 'bbn-site' ),
+			'bbn_initiative' => __( 'Reform details', 'bbn-site' ),
+			'bbn_campaign'   => __( 'Card details', 'bbn-site' ),
 			'bbn_key_date'   => __( 'Date details', 'bbn-site' ),
 			'bbn_resource'   => __( 'Resource details', 'bbn-site' ),
 			'page'           => __( 'Better Ballots: review and summary', 'bbn-site' ),
@@ -225,6 +292,9 @@ class BBN_Content_Types {
 				printf( '<label for="%1$s"><strong>%2$s</strong></label><br>', esc_attr( $id ), esc_html( $field['label'] ) );
 				switch ( $field['type'] ) {
 					case 'select':
+						if ( isset( $field['options_callback'] ) ) {
+							$field['options'] = call_user_func( $field['options_callback'] );
+						}
 						printf( '<select name="%1$s" id="%2$s">', esc_attr( $key ), esc_attr( $id ) );
 						foreach ( $field['options'] as $opt => $label ) {
 							printf( '<option value="%1$s" %2$s>%3$s</option>', esc_attr( $opt ), selected( $value, $opt, false ), esc_html( $label ) );
@@ -282,7 +352,8 @@ class BBN_Content_Types {
 					$value = self::clean_date( $raw );
 					break;
 				case 'select':
-					$value = array_key_exists( $raw, $field['options'] ) ? $raw : (string) array_key_first( $field['options'] );
+					$opts  = isset( $field['options_callback'] ) ? call_user_func( $field['options_callback'] ) : $field['options'];
+					$value = array_key_exists( $raw, $opts ) ? (string) $raw : (string) array_key_first( $opts );
 					break;
 				case 'textarea':
 					$value = sanitize_textarea_field( $raw );
@@ -390,7 +461,7 @@ class BBN_Content_Types {
 	public static function initiative_columns( $cols ) {
 		return array(
 			'cb'         => $cols['cb'],
-			'title'      => __( 'Initiative', 'bbn-site' ),
+			'title'      => __( 'Reform', 'bbn-site' ),
 			'bbn_status' => __( 'Status', 'bbn-site' ),
 			'bbn_bill'   => __( 'Bill', 'bbn-site' ),
 			'menu_order' => __( 'Order', 'bbn-site' ),
@@ -413,6 +484,43 @@ class BBN_Content_Types {
 				break;
 			case 'menu_order':
 				echo (int) get_post_field( 'menu_order', $post_id );
+				break;
+		}
+	}
+
+	public static function title_placeholder( $text, $post ) {
+		$map = array(
+			'bbn_campaign'   => __( 'Name of the initiative', 'bbn-site' ),
+			'bbn_initiative' => __( 'Name of the reform', 'bbn-site' ),
+			'bbn_key_date'   => __( 'What happens on this date, e.g. “Last day to register”', 'bbn-site' ),
+			'bbn_resource'   => __( 'Title of the video, podcast or article', 'bbn-site' ),
+		);
+		return isset( $map[ $post->post_type ] ) ? $map[ $post->post_type ] : $text;
+	}
+
+	public static function campaign_columns( $cols ) {
+		return array(
+			'cb'        => $cols['cb'],
+			'title'     => __( 'Initiative', 'bbn-site' ),
+			'bbn_badge' => __( 'Status tag', 'bbn-site' ),
+			'bbn_stage' => __( 'Progress', 'bbn-site' ),
+			'bbn_home'  => __( 'On homepage', 'bbn-site' ),
+		);
+	}
+
+	public static function campaign_column_value( $col, $post_id ) {
+		switch ( $col ) {
+			case 'bbn_badge':
+				echo esc_html( get_post_meta( $post_id, '_bbn_badge', true ) );
+				break;
+			case 'bbn_stage':
+				$stages = self::campaign_stages( get_post_meta( $post_id, '_bbn_kind', true ) );
+				$i      = (int) get_post_meta( $post_id, '_bbn_stage', true );
+				echo esc_html( ( $i + 1 ) . ' / 5 · ' . $stages[ min( 4, max( 0, $i ) ) ] );
+				break;
+			case 'bbn_home':
+				$hidden = get_post_meta( $post_id, '_bbn_hide_home', true );
+				echo $hidden ? esc_html__( 'Hidden', 'bbn-site' ) : ( 'publish' === get_post_status( $post_id ) ? esc_html__( 'Yes', 'bbn-site' ) : esc_html__( 'Not published', 'bbn-site' ) );
 				break;
 		}
 	}

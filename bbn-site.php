@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       Better Ballots Nebraska Site
  * Plugin URI:        https://betterballotsnebraska.org/
- * Description:       Look and feel, voter guide content, key election dates, initiatives, resources and native sign-ups for Better Ballots Nebraska, all managed from one admin menu.
- * Version:           1.0.0
+ * Description:       The Better Ballots Nebraska website: its design, homepage, voter guide, current initiatives, news, election dates and sign-ups, all edited from one Better Ballots menu.
+ * Version:           2.0.0
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            Better Ballots Nebraska
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BBN_VERSION', '1.0.0' );
+define( 'BBN_VERSION', '2.0.0' );
 define( 'BBN_DB_VERSION', '1' );
 define( 'BBN_FILE', __FILE__ );
 define( 'BBN_DIR', plugin_dir_path( __FILE__ ) );
@@ -24,6 +24,8 @@ define( 'BBN_URL', plugin_dir_url( __FILE__ ) );
 
 require_once BBN_DIR . 'includes/class-bbn-settings.php';
 require_once BBN_DIR . 'includes/class-bbn-content-types.php';
+require_once BBN_DIR . 'includes/class-bbn-home.php';
+require_once BBN_DIR . 'includes/class-bbn-layout.php';
 require_once BBN_DIR . 'includes/class-bbn-signups.php';
 require_once BBN_DIR . 'includes/class-bbn-shortcodes.php';
 require_once BBN_DIR . 'includes/class-bbn-frontend.php';
@@ -41,6 +43,8 @@ add_action(
 		BBN_Install::maybe_upgrade();
 		BBN_Settings::init();
 		BBN_Content_Types::init();
+		BBN_Home::init();
+		BBN_Layout::init();
 		BBN_Signups::init();
 		BBN_Shortcodes::init();
 		BBN_Frontend::init();
