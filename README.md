@@ -4,6 +4,8 @@ A WordPress plugin that carries the overhaul of [betterballotsnebraska.org](http
 
 Everything lives in the plugin, so the site keeps working with whatever theme is active.
 
+> **Can’t upload plugins?** The [`block-kit/`](block-kit/) folder has the same pages and look built from WordPress’s built-in blocks: synced patterns, page layouts, custom CSS and a step-by-step build guide.
+
 ## What it does
 
 | Area | What you get |

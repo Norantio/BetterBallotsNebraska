@@ -1,0 +1,6 @@
+{
+  "__file": "wp_block",
+  "title": "BBN – Source line",
+  "content": "<!-- wp:paragraph {\"className\":\"bbn-source\"} -->\n<p class=\"bbn-source\"><em>Source: <a href=\"https://sos.nebraska.gov/elections\">Nebraska Secretary of State</a>. Rules can change; confirm with your county election office.</em></p>\n<!-- /wp:paragraph -->\n",
+  "syncStatus": "fully"
+}

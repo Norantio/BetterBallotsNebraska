@@ -4,3 +4,4 @@
 .distignore
 build
 CHANGELOG.md
+block-kit
