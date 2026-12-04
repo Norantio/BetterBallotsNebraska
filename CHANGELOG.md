@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.1 — 2026-12-04
+
+- Homepage default order: “What we stand for” now comes right after the top section, before “What we’re working on now”. Sites that already saved a custom order keep it; drag the boxes in Better Ballots → Homepage to change it.
+
 ## 2.0.0 — 2026-12-04
 
 The new design, editable by people with no WordPress experience.

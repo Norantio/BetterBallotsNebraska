@@ -50,6 +50,13 @@ class BBN_Home {
 					'btn2_url'  => array( 'label' => __( 'Second button link', 'bbn-site' ), 'type' => 'url', 'default' => '#reforms' ),
 				),
 			),
+			'reforms'     => array(
+				'title'  => __( 'What we stand for', 'bbn-site' ),
+				'help'   => __( 'The list comes from Better Ballots → Reforms: “Working on it” reforms are listed, and “Now law” ones get a stamped card.', 'bbn-site' ),
+				'fields' => array(
+					'eyebrow' => array( 'label' => __( 'Small label', 'bbn-site' ), 'type' => 'text', 'default' => 'What we stand for' ),
+				),
+			),
 			'initiatives' => array(
 				'title'  => __( 'Current initiatives', 'bbn-site' ),
 				'help'   => __( 'Cards come from Better Ballots → Current Initiatives. This section hides itself when there are none.', 'bbn-site' ),
@@ -77,13 +84,6 @@ class BBN_Home {
 				'title'  => __( 'Voter steps (three big panels)', 'bbn-site' ),
 				'help'   => __( 'Leave a panel’s heading empty to hide that panel.', 'bbn-site' ),
 				'fields' => self::panel_fields(),
-			),
-			'reforms'     => array(
-				'title'  => __( 'What we stand for', 'bbn-site' ),
-				'help'   => __( 'The list comes from Better Ballots → Reforms: “Working on it” reforms are listed, and “Now law” ones get a stamped card.', 'bbn-site' ),
-				'fields' => array(
-					'eyebrow' => array( 'label' => __( 'Small label', 'bbn-site' ), 'type' => 'text', 'default' => 'What we stand for' ),
-				),
 			),
 			'join'        => array(
 				'title'  => __( 'Join the movement (red band)', 'bbn-site' ),
@@ -119,7 +119,7 @@ class BBN_Home {
 	}
 
 	public static function default_order() {
-		return array( 'hero', 'initiatives', 'news', 'steps', 'reforms', 'join' );
+		return array( 'hero', 'reforms', 'initiatives', 'news', 'steps', 'join' );
 	}
 
 	public static function defaults() {
