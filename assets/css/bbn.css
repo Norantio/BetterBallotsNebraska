@@ -635,6 +635,7 @@ body.bbn-styled:not(.bbn-layout) .wp-block-button__link { background: var(--bbn-
 /* ------------------------------------------------------------------ */
 
 @keyframes bbn-ink { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes bbn-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes bbn-rise { from { opacity: 0; transform: translateY(64px) scale(0.97); } to { opacity: 1; transform: none; } }
 @keyframes bbn-fill { from { transform: scale(0); } to { transform: scale(1); } }
 @keyframes bbn-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -642,6 +643,8 @@ body.bbn-styled:not(.bbn-layout) .wp-block-button__link { background: var(--bbn-
 
 @supports (animation-timeline: view()) {
 	.bbn-in { animation: bbn-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 25%; }
+	/* Labels that sit on a rule fade without moving, so they never cross the line. */
+	.bbn-fade { animation: bbn-fade linear both; animation-timeline: view(); animation-range: entry 0% cover 20%; }
 	.bbn-track .is-done ellipse,
 	.bbn-track .is-now ellipse { animation: bbn-fill linear both; animation-timeline: view(); animation-range: entry 40% cover 35%; }
 	.bbn-track::before { animation: bbn-line linear both; animation-timeline: view(); animation-range: entry 30% cover 40%; }

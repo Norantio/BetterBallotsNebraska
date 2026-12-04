@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.5 — 2026-12-04
+
+- The “What we stand for” label now fades in place instead of sliding up, so it no longer sits on top of the section’s dividing line before you scroll to it.
+
 ## 2.0.4 — 2026-12-04
 
 - Voter-step panel headings are sized to fit their column, so a long word like “Registered” no longer runs into the text and button beside it.
