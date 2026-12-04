@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.4 — 2026-12-04
+
+- Voter-step panel headings are sized to fit their column, so a long word like “Registered” no longer runs into the text and button beside it.
+- The “Show up. Sign up.” band now slides up over the last voter-step panel, like the panels before it. The slide effect is used only on screens wide and tall enough to show a whole panel; phones and short laptop screens scroll normally.
+
 ## 2.0.3 — 2026-12-04
 
 - The homepage headline no longer stretches while scrolling; on some screen widths that made “Better candidates.” wrap mid-scroll.

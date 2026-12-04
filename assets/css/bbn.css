@@ -433,13 +433,21 @@ body.bbn-layout .bbn-postrow__title { margin: 0; font-family: var(--bbn-display)
 .bbn-pager .current { background: var(--bbn-text); color: var(--bbn-bg); }
 
 /* Voter steps: full-width panels that slide over each other */
-.bbn-steps { position: relative; }
-.bbn-panel { position: sticky; top: 0; display: flex; align-items: center; min-height: 620px; }
+.bbn-anchor { display: block; position: relative; top: -1px; height: 0; }
+.bbn-panel { position: relative; display: flex; align-items: center; min-height: 620px; }
+
+/* The "swipe": voter panels and the join band stick at the top and the next
+   block slides up over them. Only where the whole block fits on screen. */
+@media (min-width: 761px) and (min-height: 700px) {
+	.bbn-slide { position: sticky; top: 0; }
+	.bbn-panel.bbn-slide { z-index: 0; }
+	.bbn-join.bbn-slide { position: sticky; z-index: 1; }
+}
 .bbn-panel--red { background: var(--bbn-red); color: var(--bbn-on-red); }
 .bbn-panel--light { background: var(--bbn-bg); color: var(--bbn-text); border-top: 2px solid var(--bbn-text); }
 .bbn-panel--navy { background: var(--bbn-band); color: var(--bbn-on-band); }
-.bbn-panel__grid { width: 100%; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 64px; align-items: end; padding-top: 72px; padding-bottom: 72px; }
-body.bbn-layout .bbn-panel__title { margin: 0; font-family: var(--bbn-display); font-weight: 900; font-stretch: 108%; text-transform: uppercase; font-size: clamp(48px, 6.2vw, 96px); line-height: 0.88; color: inherit; }
+.bbn-panel__grid { width: 100%; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 72px; align-items: end; padding-top: 72px; padding-bottom: 72px; }
+body.bbn-layout .bbn-panel__title { margin: 0; font-family: var(--bbn-display); font-weight: 900; font-stretch: 100%; text-transform: uppercase; font-size: clamp(40px, 4.6vw, 70px); line-height: 0.9; color: inherit; overflow-wrap: break-word; }
 .bbn-panel__text { margin: 0 0 24px; font-size: 20px; }
 .bbn-panel--navy .bbn-panel__text { color: var(--bbn-on-band-muted); }
 .bbn-panel .bbn-btn { border-radius: 0; text-transform: uppercase; letter-spacing: 0.03em; font-weight: 900; }
@@ -497,10 +505,11 @@ html[data-bbn-theme="contrast"] .bbn-reforms .bbn-law { --bbn-text: #000000; col
 .bbn-editor-note strong { display: block; font-family: var(--bbn-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--bbn-muted); }
 
 /* Join band */
-.bbn-join { position: relative; z-index: 1; padding: 104px 0; background: var(--bbn-red); color: var(--bbn-on-red); }
+.bbn-join { position: relative; z-index: 1; padding: 104px 0; display: flex; align-items: center; min-height: 560px; background: var(--bbn-red); color: var(--bbn-on-red); }
 body.bbn-layout .bbn-join__title { margin: 0; font-family: var(--bbn-display); font-weight: 900; font-stretch: 125%; text-transform: uppercase; font-size: clamp(52px, 9vw, 148px); line-height: 0.85; color: inherit; }
 .bbn-join__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px; margin-top: 40px; }
 .bbn-join__row p { margin: 0; max-width: 36ch; font-size: 21px; }
+.bbn-join > .bbn-wrap { width: 100%; }
 .bbn-join .bbn-btn { border-radius: 0; text-transform: uppercase; letter-spacing: 0.03em; font-weight: 900; }
 
 /* ------------------------------------------------------------------ */

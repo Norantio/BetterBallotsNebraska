@@ -499,18 +499,21 @@ class BBN_Layout {
 	public static function section_steps( $d ) {
 		$panels = '';
 		foreach ( array( 1, 2, 3 ) as $n ) {
+			// Each panel is its own landmark-free block; headings carry the meaning.
 			$h = isset( $d[ "p{$n}_heading" ] ) ? trim( $d[ "p{$n}_heading" ] ) : '';
 			if ( '' === $h ) {
 				continue;
 			}
 			$style   = in_array( $d[ "p{$n}_style" ], array( 'red', 'light', 'navy' ), true ) ? $d[ "p{$n}_style" ] : 'light';
 			$btn     = 'red' === $style ? 'bbn-btn bbn-btn--navy' : ( 'navy' === $style ? 'bbn-btn bbn-btn--inverse' : 'bbn-btn bbn-btn--red' );
-			$panels .= '<div class="bbn-panel bbn-panel--' . $style . '"><div class="bbn-wrap bbn-panel__grid">'
+			$panels .= '<section class="bbn-panel bbn-slide bbn-panel--' . $style . '"><div class="bbn-wrap bbn-panel__grid">'
 				. '<h2 class="bbn-panel__title">' . esc_html( $h ) . '</h2>'
 				. '<div><p class="bbn-panel__text">' . esc_html( $d[ "p{$n}_text" ] ) . '</p>' . self::btn( $d[ "p{$n}_btn_text" ], $d[ "p{$n}_btn_url" ], $btn ) . '</div>'
-				. '</div></div>';
+				. '</div></section>';
 		}
-		return $panels ? '<section id="guide" class="bbn-steps" aria-label="' . esc_attr__( 'Get ready to vote', 'bbn-site' ) . '">' . $panels . '</section>' : '';
+		// Panels are output side by side with the other homepage sections (no wrapper),
+		// so each one, and the join band after them, can slide over the one before.
+		return $panels ? '<span id="guide" class="bbn-anchor"></span>' . $panels : '';
 	}
 
 	public static function section_reforms( $d ) {
@@ -548,7 +551,7 @@ class BBN_Layout {
 	public static function section_join( $d ) {
 		$url = $d['btn_url'] ? $d['btn_url'] : BBN_Settings::join_url();
 		$h   = implode( '<br>', array_map( 'esc_html', preg_split( '/\r\n|\r|\n/', (string) $d['heading'] ) ) );
-		return '<section id="join" class="bbn-join"><div class="bbn-wrap bbn-in">'
+		return '<section id="join" class="bbn-join bbn-slide"><div class="bbn-wrap bbn-in">'
 			. '<h2 class="bbn-join__title">' . $h . '</h2>'
 			. '<div class="bbn-join__row"><p>' . esc_html( $d['text'] ) . '</p>' . self::btn( $d['btn_text'], $url ? $url : '#', 'bbn-btn bbn-btn--navy bbn-btn--lg' ) . '</div>'
 			. '</div></section>';
