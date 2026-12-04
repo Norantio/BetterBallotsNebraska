@@ -1,0 +1,375 @@
+/*
+ * Better Ballots Nebraska — front-end styles.
+ * Colors and the heading font come from CSS variables set in
+ * Better Ballots → Settings → Appearance.
+ */
+
+:root {
+	--bbn-primary: #1d3557;
+	--bbn-accent: #e9a03b;
+	--bbn-text: #1f2933;
+	--bbn-bg: #ffffff;
+	--bbn-on-primary: #ffffff;
+	--bbn-on-accent: #111111;
+	--bbn-font-headings: Georgia, serif;
+	--bbn-muted: color-mix(in srgb, var(--bbn-text) 65%, var(--bbn-bg));
+	--bbn-line: color-mix(in srgb, var(--bbn-text) 14%, var(--bbn-bg));
+	--bbn-tint: color-mix(in srgb, var(--bbn-primary) 6%, var(--bbn-bg));
+	--bbn-radius: 10px;
+	--bbn-gap: 1rem;
+}
+
+/* ---------- Site-wide styling (Settings → Appearance → Site-wide styling) ---------- */
+
+body.bbn-styled {
+	color: var(--bbn-text);
+	background-color: var(--bbn-bg);
+}
+
+body.bbn-styled :is(h1, h2, h3, h4, .entry-title, .wp-block-post-title, .site-title) {
+	font-family: var(--bbn-font-headings);
+	color: var(--bbn-primary);
+	line-height: 1.2;
+	text-wrap: balance;
+}
+
+body.bbn-styled :is(.entry-content, .wp-block-post-content) {
+	line-height: 1.65;
+}
+
+body.bbn-styled :is(.entry-content, .wp-block-post-content) a:not(.bbn-button):not(.bbn-card):not(.wp-block-button__link) {
+	color: var(--bbn-primary);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+
+body.bbn-styled :is(.entry-content, .wp-block-post-content) a:not(.bbn-button):not(.bbn-card):not(.wp-block-button__link):hover {
+	text-decoration-thickness: 2px;
+}
+
+body.bbn-styled .wp-block-button__link {
+	background-color: var(--bbn-primary);
+	color: var(--bbn-on-primary);
+	border-radius: 999px;
+}
+
+body.bbn-styled :focus-visible {
+	outline: 3px solid var(--bbn-accent);
+	outline-offset: 2px;
+}
+
+/* ---------- Shared bits ---------- */
+
+.bbn-muted { color: var(--bbn-muted); }
+
+.bbn-button {
+	display: inline-block;
+	padding: 0.7em 1.4em;
+	border: 0;
+	border-radius: 999px;
+	background: var(--bbn-primary);
+	color: var(--bbn-on-primary) !important;
+	font-weight: 600;
+	font-size: 1rem;
+	line-height: 1.2;
+	text-decoration: none !important;
+	cursor: pointer;
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bbn-button:hover {
+	box-shadow: 0 4px 14px color-mix(in srgb, var(--bbn-primary) 30%, transparent);
+	transform: translateY(-1px);
+}
+
+.bbn-button:focus-visible {
+	outline: 3px solid var(--bbn-accent);
+	outline-offset: 2px;
+}
+
+.bbn-badge {
+	display: inline-block;
+	padding: 0.15em 0.6em;
+	border-radius: 999px;
+	background: var(--bbn-tint);
+	color: var(--bbn-primary);
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+}
+
+.bbn-empty {
+	padding: 1rem 1.25rem;
+	border: 1px dashed var(--bbn-line);
+	border-radius: var(--bbn-radius);
+	color: var(--bbn-muted);
+}
+
+.bbn-reviewed {
+	margin-top: 2.5rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--bbn-line);
+	color: var(--bbn-muted);
+	font-size: 0.875rem;
+}
+
+.screen-reader-text:not(:focus) {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(1px, 1px, 1px, 1px);
+	white-space: nowrap;
+}
+
+/* ---------- Cards ---------- */
+
+.bbn-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+	gap: var(--bbn-gap);
+	margin: 1.5rem 0;
+}
+
+.bbn-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 0.4rem;
+	padding: 1.1rem 1.25rem;
+	border: 1px solid var(--bbn-line);
+	border-radius: var(--bbn-radius);
+	background: var(--bbn-bg);
+	color: var(--bbn-text);
+}
+
+.bbn-card__title {
+	margin: 0;
+	font-family: var(--bbn-font-headings);
+	font-size: 1.1rem;
+	font-weight: 700;
+	color: var(--bbn-primary);
+	line-height: 1.3;
+}
+
+.bbn-card__title a { color: inherit; text-decoration: none; }
+.bbn-card__title a:hover { text-decoration: underline; }
+
+.bbn-card__text,
+.bbn-card__meta,
+.bbn-card__note,
+.bbn-card__links { margin: 0; font-size: 0.95rem; }
+
+.bbn-card__meta { color: var(--bbn-muted); font-size: 0.85rem; }
+.bbn-card__note { font-weight: 600; }
+
+.bbn-card__image {
+	width: calc(100% + 2.5rem);
+	max-width: none;
+	height: auto;
+	margin: -1.1rem -1.25rem 0.5rem;
+	border-radius: var(--bbn-radius) var(--bbn-radius) 0 0;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+}
+
+.bbn-card .bbn-badge { align-self: flex-start; }
+
+/* Link cards: the whole card is the link. */
+.bbn-card--link {
+	padding-right: 2.75rem;
+	text-decoration: none !important;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.bbn-card--link:hover {
+	border-color: var(--bbn-primary);
+	box-shadow: 0 6px 18px color-mix(in srgb, var(--bbn-primary) 12%, transparent);
+	transform: translateY(-2px);
+}
+
+.bbn-card--link:focus-visible { outline: 3px solid var(--bbn-accent); outline-offset: 2px; }
+.bbn-card--link .bbn-card__title { font-family: inherit; font-size: 1rem; }
+.bbn-card--link .bbn-card__text { color: var(--bbn-muted); font-size: 0.9rem; }
+
+.bbn-card__more {
+	position: absolute;
+	top: 1.05rem;
+	right: 1.1rem;
+	color: var(--bbn-accent);
+	font-weight: 700;
+}
+
+/* Initiative status colors. */
+.bbn-card--initiative { border-top: 4px solid var(--bbn-primary); }
+.bbn-status--won { border-top-color: #2e7d4f; }
+.bbn-status--won .bbn-badge { background: #e3f3e9; color: #1f5c39; }
+.bbn-status--watching { border-top-color: var(--bbn-accent); }
+.bbn-status--archived { opacity: 0.75; border-top-color: var(--bbn-line); }
+
+.bbn-embed { margin: -1.1rem -1.25rem 0.5rem; }
+.bbn-embed iframe { display: block; width: 100%; border-radius: var(--bbn-radius) var(--bbn-radius) 0 0; }
+
+.bbn-link-list { padding-left: 1.2em; }
+.bbn-link-list li { margin-bottom: 0.35em; }
+
+/* ---------- Key dates ---------- */
+
+.bbn-dates {
+	list-style: none;
+	margin: 1.5rem 0;
+	padding: 0;
+	display: grid;
+	gap: 0.75rem;
+}
+
+.bbn-date {
+	display: flex;
+	gap: 1rem;
+	align-items: flex-start;
+	padding: 0.9rem 1rem;
+	border: 1px solid var(--bbn-line);
+	border-radius: var(--bbn-radius);
+	background: var(--bbn-bg);
+}
+
+.bbn-date--election { box-shadow: inset 4px 0 0 var(--bbn-accent); }
+.bbn-date--past { opacity: 0.6; }
+
+.bbn-date__chip {
+	flex: 0 0 auto;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	width: 3.6rem;
+	height: 3.6rem;
+	border-radius: 8px;
+	background: var(--bbn-primary);
+	color: var(--bbn-on-primary);
+	line-height: 1;
+}
+
+.bbn-date__month { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.bbn-date__day { font-size: 1.5rem; font-weight: 700; margin-top: 0.15rem; }
+
+.bbn-date__body p { margin: 0; }
+.bbn-date__title { font-weight: 700; color: var(--bbn-primary); }
+.bbn-date__meta { color: var(--bbn-muted); font-size: 0.9rem; }
+.bbn-date__note { margin-top: 0.35rem !important; font-size: 0.95rem; }
+.bbn-date__source { margin-top: 0.35rem !important; font-size: 0.85rem; }
+
+/* ---------- Sign-up form ---------- */
+
+.bbn-signup {
+	margin: 2rem 0;
+	padding: clamp(1.25rem, 3vw, 2rem);
+	border-radius: calc(var(--bbn-radius) + 4px);
+	background: var(--bbn-tint);
+}
+
+.bbn-signup__heading { margin-top: 0; }
+.bbn-signup__intro { margin-top: 0; }
+
+.bbn-form__row {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+	gap: 0 var(--bbn-gap);
+}
+
+.bbn-form__field { margin: 0 0 1rem; }
+
+.bbn-form label { font-weight: 600; font-size: 0.95rem; }
+
+.bbn-form__field label { display: block; margin-bottom: 0.3rem; }
+
+.bbn-form input[type="text"],
+.bbn-form input[type="email"],
+.bbn-form input[type="tel"],
+.bbn-form select {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 0.65em 0.8em;
+	border: 1px solid color-mix(in srgb, var(--bbn-text) 30%, var(--bbn-bg));
+	border-radius: 8px;
+	background: var(--bbn-bg);
+	color: var(--bbn-text);
+	font: inherit;
+}
+
+.bbn-form input:focus-visible,
+.bbn-form select:focus-visible {
+	outline: 3px solid var(--bbn-accent);
+	outline-offset: 1px;
+	border-color: var(--bbn-primary);
+}
+
+.bbn-form__interests {
+	margin: 0 0 1rem;
+	padding: 0;
+	border: 0;
+}
+
+.bbn-form__interests legend { font-weight: 600; margin-bottom: 0.4rem; padding: 0; }
+
+.bbn-form__interests label {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+	margin: 0 0.5rem 0.5rem 0;
+	padding: 0.4em 0.8em;
+	border: 1px solid var(--bbn-line);
+	border-radius: 999px;
+	background: var(--bbn-bg);
+	font-weight: 400;
+	cursor: pointer;
+}
+
+.bbn-form__interests label:has(input:checked) {
+	border-color: var(--bbn-primary);
+	box-shadow: inset 0 0 0 1px var(--bbn-primary);
+}
+
+.bbn-form__consent label { display: flex; gap: 0.5em; align-items: flex-start; font-weight: 400; }
+.bbn-form__consent input { margin-top: 0.3em; }
+.bbn-form__privacy { font-size: 0.875rem; }
+
+/* Honeypot: visually hidden, still in the DOM for bots. */
+.bbn-form__hp {
+	position: absolute !important;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.bbn-notice {
+	margin: 0 0 1rem;
+	padding: 0.85rem 1rem;
+	border-radius: 8px;
+	font-weight: 600;
+}
+
+.bbn-notice--success { background: #e3f3e9; color: #1f5c39; }
+.bbn-notice--error { background: #fdecea; color: #8a1c13; }
+
+/* ---------- Contact ---------- */
+
+.bbn-contact {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.25rem;
+	list-style: none;
+	margin: 1rem 0;
+	padding: 0;
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+	.bbn-button,
+	.bbn-card--link { transition: none; }
+	.bbn-button:hover,
+	.bbn-card--link:hover { transform: none; }
+}
