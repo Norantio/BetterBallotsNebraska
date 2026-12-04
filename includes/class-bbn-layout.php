@@ -312,6 +312,20 @@ class BBN_Layout {
 		}
 	}
 
+	/**
+	 * Shown instead of an empty section, and only to people who can edit the site,
+	 * so editors understand why a section isn't on the page. Visitors see nothing.
+	 */
+	public static function editor_note( $section, $message, $link, $link_text ) {
+		if ( ! current_user_can( 'edit_pages' ) ) {
+			return '';
+		}
+		return '<aside class="bbn-editor-note" aria-label="' . esc_attr__( 'Note for editors', 'bbn-site' ) . '"><div class="bbn-wrap"><p><strong>'
+			/* translators: %s: section name */
+			. esc_html( sprintf( __( '%s · only editors see this note', 'bbn-site' ), $section ) ) . '</strong>' . esc_html( $message ) . '</p>'
+			. '<a class="bbn-btn bbn-btn--solid" href="' . esc_url( $link ) . '">' . esc_html( $link_text ) . '</a></div></aside>';
+	}
+
 	public static function section_hero( $d ) {
 		$lines = array( $d['line1'], $d['line2'], $d['line3'] );
 		$h1    = '';
@@ -358,7 +372,7 @@ class BBN_Layout {
 			)
 		);
 		if ( ! $q->have_posts() ) {
-			return '';
+			return self::editor_note( __( 'Current initiatives', 'bbn-site' ), __( 'This section is hidden from visitors until you publish a current initiative.', 'bbn-site' ), admin_url( 'post-new.php?post_type=bbn_campaign' ), __( 'Add a current initiative', 'bbn-site' ) );
 		}
 		ob_start();
 		?>
@@ -431,7 +445,7 @@ class BBN_Layout {
 			$featured = array_shift( $recent );
 		}
 		if ( ! $featured ) {
-			return '';
+			return self::editor_note( __( 'Stay informed', 'bbn-site' ), __( 'This section is hidden from visitors until you publish a news post.', 'bbn-site' ), admin_url( 'post-new.php' ), __( 'Write a news post', 'bbn-site' ) );
 		}
 		ob_start();
 		?>
@@ -503,7 +517,7 @@ class BBN_Layout {
 		$active = get_posts( array( 'post_type' => 'bbn_initiative', 'post_status' => 'publish', 'numberposts' => 10, 'orderby' => 'menu_order', 'order' => 'ASC', 'meta_query' => array( array( 'key' => '_bbn_status', 'value' => array( 'active', 'watching' ), 'compare' => 'IN' ) ) ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
 		$won    = get_posts( array( 'post_type' => 'bbn_initiative', 'post_status' => 'publish', 'numberposts' => 6, 'orderby' => 'menu_order', 'order' => 'ASC', 'meta_query' => array( array( 'key' => '_bbn_status', 'value' => 'won' ) ) ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
 		if ( ! $active && ! $won ) {
-			return '';
+			return self::editor_note( __( 'What we stand for', 'bbn-site' ), __( 'This section is hidden from visitors until you publish a reform. “Add starter content” on the Better Ballots Dashboard adds the three reforms and two that are now law.', 'bbn-site' ), admin_url( 'admin.php?page=bbn' ), __( 'Go to the Dashboard', 'bbn-site' ) );
 		}
 		$style = isset( $d['style'] ) && in_array( $d['style'], array( 'sky', 'light', 'red' ), true ) ? $d['style'] : 'sky';
 		$out   = '<section id="reforms" class="bbn-reforms bbn-reforms--' . $style . '"><div class="bbn-wrap">';

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.3 — 2026-12-04
+
+- The homepage headline no longer stretches while scrolling; on some screen widths that made “Better candidates.” wrap mid-scroll.
+- Homepage sections that are empty (no reforms, initiatives or posts yet) now show a dashed note to logged-in editors explaining why, with a button to fix it. Visitors still see nothing.
+- Dashboard warns when no reforms are published.
+
 ## 2.0.2 — 2026-12-04
 
 - “What we stand for” gets its own sky-blue band so it stands apart from the top section. Change it under Better Ballots → Homepage → What we stand for → Background color (Sky blue, Light or Red). High contrast mode shows it in black and white.

@@ -490,6 +490,12 @@ html[data-bbn-theme="contrast"] .bbn-reforms--sky,
 html[data-bbn-theme="contrast"] .bbn-reforms--red { background: #ffffff; --bbn-text: #000000; --bbn-muted: #000000; --bbn-line: #000000; --bbn-red-text: #b5001f; color: #000000; }
 html[data-bbn-theme="contrast"] .bbn-reforms .bbn-law { --bbn-text: #000000; color: #000000; }
 
+/* Editors only: an empty section explains itself instead of vanishing. */
+.bbn-editor-note { position: relative; z-index: 1; padding: 28px 0; background: repeating-linear-gradient(-45deg, transparent 0 12px, rgba(13, 27, 69, 0.04) 12px 24px), var(--bbn-bg); border-top: 2px dashed var(--bbn-line); border-bottom: 2px dashed var(--bbn-line); }
+.bbn-editor-note .bbn-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.bbn-editor-note p { margin: 0; max-width: 70ch; font-size: 16px; }
+.bbn-editor-note strong { display: block; font-family: var(--bbn-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--bbn-muted); }
+
 /* Join band */
 .bbn-join { position: relative; z-index: 1; padding: 104px 0; background: var(--bbn-red); color: var(--bbn-on-red); }
 body.bbn-layout .bbn-join__title { margin: 0; font-family: var(--bbn-display); font-weight: 900; font-stretch: 125%; text-transform: uppercase; font-size: clamp(52px, 9vw, 148px); line-height: 0.85; color: inherit; }
@@ -621,14 +627,9 @@ body.bbn-styled:not(.bbn-layout) .wp-block-button__link { background: var(--bbn-
 
 @keyframes bbn-ink { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes bbn-rise { from { opacity: 0; transform: translateY(64px) scale(0.97); } to { opacity: 1; transform: none; } }
-@keyframes bbn-stretch { from { font-stretch: 62%; } to { font-stretch: 72%; } }
 @keyframes bbn-fill { from { transform: scale(0); } to { transform: scale(1); } }
 @keyframes bbn-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes bbn-stamp { 0% { opacity: 0; transform: rotate(-14deg) scale(1.8); } 70% { opacity: 1; transform: rotate(-5deg) scale(0.96); } 100% { opacity: 1; transform: rotate(-5deg) scale(1); } }
-
-@supports (animation-timeline: scroll()) {
-	.bbn-stretch { animation: bbn-stretch linear both; animation-timeline: scroll(root); animation-range: 0 600px; }
-}
 
 @supports (animation-timeline: view()) {
 	.bbn-in { animation: bbn-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 25%; }

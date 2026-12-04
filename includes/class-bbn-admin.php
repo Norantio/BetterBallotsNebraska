@@ -186,6 +186,14 @@ class BBN_Admin {
 				'link_text' => __( 'Add one', 'bbn-site' ),
 			);
 		}
+		if ( ! (int) wp_count_posts( 'bbn_initiative' )->publish ) {
+			$checks[] = array(
+				'level'     => 'warn',
+				'text'      => __( 'The “What we stand for” section is hidden on the homepage because no reforms are published. “Add starter content” below adds them.', 'bbn-site' ),
+				'link'      => admin_url( 'edit.php?post_type=bbn_initiative' ),
+				'link_text' => __( 'Open Reforms', 'bbn-site' ),
+			);
+		}
 		if ( ! BBN_Home::get( 'news', 'cat_red' ) && ! BBN_Home::get( 'news', 'cat_sky' ) && ! BBN_Home::get( 'news', 'cat_navy' ) ) {
 			$checks[] = array(
 				'level'     => 'info',
